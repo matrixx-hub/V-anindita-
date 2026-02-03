@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine 💕</title>
+
+<style>
+:root{
+  --pink:#ffb6c1;
+  --rose:#ff5c8a;
+  --lav:#cdb4db;
+  --cream:#fff7f0;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  background:linear-gradient(120deg,#ffd6e8,#f3c4fb,#ffe5f1);
+  background-size:400% 400%;
+  animation:bgShift 15s ease infinite;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+@keyframes bgShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  opacity:.6;
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh);opacity:0}
+  to{transform:translateY(-10vh);opacity:1}
+}
+
+/* Glass Card */
+.card{
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(18px);
+  border-radius:24px;
+  padding:40px 28px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+  animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1;transform:scale(1)}
+}
+
+h1{
+  font-size:2rem;
+  color:#b3005e;
+}
+
+p{
+  margin-top:12px;
+  font-style:italic;
+  color:#5e0035;
+}
+
+.buttons{
+  margin-top:28px;
+  display:flex;
+  gap:16px;
+  justify-content:center;
+}
+
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:999px;
+  font-size:1rem;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button:hover{
+  transform:translateY(-3px) scale(1.05);
+}
+
+#yesBtn{
+  background:linear-gradient(135deg,#ff5c8a,#ff85a1);
+  color:white;
+  box-shadow:0 10px 25px rgba(255,92,138,.5);
+}
+
+#noBtn{
+  background:#333;
+  color:white;
+  position:relative;
+}
+
+/* Music Toggle */
+#musicToggle{
+  position:absolute;
+  top:16px;
+  right:16px;
+  padding:8px 14px;
+  font-size:.85rem;
+  border-radius:999px;
+  background:rgba(255,255,255,0.3);
+  backdrop-filter:blur(10px);
+  border:none;
+  cursor:pointer;
+}
+
+/* Celebration */
+.celebrate{
+  animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:red;
+  animation:confettiFall linear infinite;
+}
+
+@keyframes confettiFall{
+  from{transform:translateY(-10vh) rotate(0deg)}
+  to{transform:translateY(110vh) rotate(720deg)}
+}
+</style>
+</head>
+
+<body>
+
+<button id="musicToggle">Play our vibe 🎧</button>
+
+<div class="card" id="card">
+  <h1>Anindita… will you be my Valentine? 💕</h1>
+  <p>I promise bad jokes, stolen fries, and way too much attention 😌</p>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😏</button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="paro.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Floating hearts */
+for(let i=0;i<25;i++){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.innerText='💗';
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDuration=8+Math.random()*10+'s';
+  h.style.fontSize=14+Math.random()*18+'px';
+  document.body.appendChild(h);
+}
+
+/* Music */
+const music=document.getElementById('bgMusic');
+const toggle=document.getElementById('musicToggle');
+let playing=false;
+
+function fadeInAudio(){
+  music.volume=0;
+  music.play().catch(()=>alert("Tap anywhere to enable music 🎧"));
+  let v=0;
+  const i=setInterval(()=>{
+    v+=0.05;
+    music.volume=Math.min(v,1);
+    if(v>=1) clearInterval(i);
+  },100);
+}
+
+fadeInAudio();
+playing=true;
+
+toggle.onclick=()=>{
+  if(playing){
+    music.pause();
+    toggle.innerText='Play our vibe 🎧';
+  }else{
+    fadeInAudio();
+    toggle.innerText='Pause vibe 🎧';
+  }
+  playing=!playing;
+};
+
+/* NO button chaos */
+const noBtn=document.getElementById('noBtn');
+let interactions=0;
+
+const texts=[
+  "Not an option 😌",
+  "Nice try, Anindita 😏",
+  "You’re blushing, admit it 👀",
+  "That’s illegal 😤",
+  "Wrong answer 😈",
+  "Try YES, it’s cuter 💖",
+  "Universe says NO to NO 🌌"
+];
+
+function chaos(){
+  interactions++;
+  const x=Math.random()*70;
+  const y=Math.random()*70;
+  const scale=.6+Math.random()*1.4;
+  const rot=(Math.random()*50-25);
+
+  noBtn.style.position='absolute';
+  noBtn.style.left=x+'vw';
+  noBtn.style.top=y+'vh';
+  noBtn.style.transform=`scale(${scale}) rotate(${rot}deg)`;
+  noBtn.style.background=`hsl(${Math.random()*360},80%,60%)`;
+  noBtn.innerText=texts[Math.floor(Math.random()*texts.length)];
+
+  if(interactions>=5){
+    for(let i=0;i<2;i++){
+      const clone=noBtn.cloneNode(true);
+      clone.style.opacity=.4;
+      document.body.appendChild(clone);
+      setTimeout(()=>clone.remove(),400);
+    }
+  }
+
+  if(interactions>=7){
+    noBtn.style.opacity=.3;
+  }
+
+  if(interactions>=9){
+    noBtn.remove();
+    const msg=document.createElement('p');
+    msg.innerText="Okay fine… I’ll stop pretending you had a choice 😌💘";
+    msg.style.marginTop="20px";
+    document.getElementById('card').appendChild(msg);
+  }
+}
+
+noBtn.addEventListener('mouseenter',chaos);
+noBtn.addEventListener('click',chaos);
+
+/* YES celebration */
+document.getElementById('yesBtn').onclick=()=>{
+  document.body.innerHTML='';
+  const msg=document.createElement('div');
+  msg.className='card celebrate';
+  msg.innerHTML=`
+    <h1>YAYYY 🥹💖<br>Anindita said YES!!!</h1>
+    <p>Best Valentine decision you’ll make this year 😌✨</p>
+  `;
+  document.body.appendChild(msg);
+
+  for(let i=0;i<80;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=`hsl(${Math.random()*360},80%,60%)`;
+    c.style.animationDuration=3+Math.random()*4+'s';
+    document.body.appendChild(c);
+  }
+};
+</script>
+
+</body>
+</html>
